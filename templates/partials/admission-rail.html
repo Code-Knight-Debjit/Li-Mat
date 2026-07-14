@@ -1,0 +1,50 @@
+<aside class="lm-course-sidebar lm-admission-rail" aria-labelledby="lm-admission-heading">
+    <div class="lm-admission-rail__card">
+        <div class="lm-admission-rail__eyebrow">Admissions Close On</div>
+        <h2 class="lm-admission-rail__title" id="lm-admission-heading">{{ page.sidebar_title|default:'26th Feb' }}</h2>
+
+        <div class="lm-admission-rail__countdown" data-countdown="2026-06-30T23:59:59+05:30" aria-label="Admission countdown">
+            <div class="lm-admission-rail__timer">
+                <span>Days</span>
+                <strong data-countdown-days>03</strong>
+            </div>
+            <div class="lm-admission-rail__timer">
+                <span>Hours</span>
+                <strong data-countdown-hours>06</strong>
+            </div>
+            <div class="lm-admission-rail__timer">
+                <span>Minutes</span>
+                <strong data-countdown-minutes>54</strong>
+            </div>
+            <div class="lm-admission-rail__timer">
+                <span>Seconds</span>
+                <strong data-countdown-seconds>35</strong>
+            </div>
+        </div>
+
+        <form class="lm-admission-rail__form" action="/enroll/{{ page.slug }}/" method="get" aria-label="Admission enquiry form">
+            <input type="text" class="lm-admission-rail__input" name="name" placeholder="Name*" aria-label="Name">
+            <input type="email" class="lm-admission-rail__input" name="email" placeholder="Email*" aria-label="Email">
+            <div class="lm-admission-rail__phone-row">
+                <select class="lm-admission-rail__country" aria-label="Country code" disabled>
+                    <option selected>IN</option>
+                </select>
+                <span class="lm-admission-rail__dial-code">+91</span>
+                <input type="tel" class="lm-admission-rail__input lm-admission-rail__input--phone" name="phone" placeholder="Phone Number*" aria-label="Phone Number">
+            </div>
+
+            <div class="lm-admission-rail__inquiry">
+                <span class="lm-admission-rail__label">Inquiry for :</span>
+                <label><input type="radio" name="inquiry_for" value="student" checked> Student</label>
+                <label><input type="radio" name="inquiry_for" value="professional"> Professional</label>
+            </div>
+
+            <label class="lm-admission-rail__consent">
+                <input type="checkbox" name="privacy" checked>
+                <span>By providing your contact details, you agree to our Privacy Policy</span>
+            </label>
+
+            <a href="/enroll/{{ page.slug }}/" class="lm-admission-rail__button">Talk to Our Advisor</a>
+        </form>
+    </div>
+</aside>

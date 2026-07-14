@@ -1,0 +1,39 @@
+<div class="lm-curriculum-panel" data-lm-accordion>
+    <div class="lm-curriculum-panel__header">
+        <div class="lm-curriculum-panel__eyebrow">Course Curriculum</div>
+        <h2 class="lm-curriculum-panel__title" id="curriculum-heading">{{ page.curriculum_title|default:'Course Curriculum' }}</h2>
+        <p class="lm-curriculum-panel__subtitle">{{ page.curriculum_subtitle|default:'A structured, premium curriculum that scales cleanly from compact cohorts to deep multi-module tracks.' }}</p>
+    </div>
+
+    <div class="lm-accordion" aria-labelledby="curriculum-heading">
+        {% for module in page.curriculum %}
+            <article class="lm-accordion__item" data-lm-accordion-item>
+                <button class="lm-accordion__button" type="button" data-lm-accordion-button aria-expanded="false">
+                    <span class="lm-accordion__meta">
+                        <span class="lm-accordion__index">{{ forloop.counter|stringformat:'02d' }}</span>
+                        <span class="lm-accordion__heading">
+                            <strong>{{ module.module }}</strong>
+                            <span>{{ module.lessons|length }} lessons · {{ module.duration }}</span>
+                        </span>
+                    </span>
+                    <span class="lm-accordion__toggle" aria-hidden="true">
+                        <i class="fa-solid fa-plus"></i>
+                    </span>
+                </button>
+                <div class="lm-accordion__panel" data-lm-accordion-panel hidden>
+                    <p class="lm-accordion__desc">
+                        {{ module.description|default:'Focused lessons, practical exercises, and guided implementation work.' }}
+                    </p>
+                    <ul class="lm-accordion__list">
+                        {% for lesson in module.lessons %}
+                            <li class="lm-accordion__list-item">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>{{ lesson }}</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+</div>

@@ -1,0 +1,80 @@
+{% load static %}
+{% now "Y" as current_year %}
+<footer class="lm-footer" role="contentinfo">
+    <div class="lm-container">
+        <div class="lm-footer__grid">
+            <div>
+                <div class="lm-footer__logo">
+                    <img src="{% static 'assets/company-logo.png' %}" alt="Li-Mat Soft Solutions">
+                </div>
+                <p class="lm-footer__desc">
+                    Future-ready IT training and internship institute based in Bengaluru.
+                    We equip students and professionals with industry-proven skills to accelerate their careers.
+                </p>
+                <div class="lm-footer__address">
+                    <i class="fa-solid fa-location-dot" style="color:var(--coral);margin-right:.4rem;"></i>
+                    227, Axisbank Building, 4th Floor, 2nd Cross Rd,<br>
+                    Neeladri Nagar, Electronic City Phase I,<br>
+                    Bengaluru, Karnataka 560100
+                </div>
+                <div class="lm-footer__socials">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://wa.me/918799488096" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="lm-footer__col">
+                <h4>Quick Contact</h4>
+                <div class="lm-footer__contact-card">
+                    <div class="label">Talk to Our Expert</div>
+                    <div class="phone">(+91) 8799488096</div>
+                </div>
+                <div style="margin-top:1rem;">
+                    <a href="mailto:info@limat.com" style="color:rgba(255,255,255,.45);font-size:.85rem;display:flex;align-items:center;gap:.4rem;margin-bottom:.5rem;">
+                        <i class="fa-solid fa-envelope" style="color:var(--coral);"></i> info@limat.com
+                    </a>
+                    <a href="https://wa.me/918799488096" style="color:rgba(255,255,255,.45);font-size:.85rem;display:flex;align-items:center;gap:.4rem;">
+                        <i class="fa-brands fa-whatsapp" style="color:#25d366;"></i> WhatsApp Chat
+                    </a>
+                </div>
+            </div>
+
+            <div class="lm-footer__col">
+                <h4>Internships</h4>
+                <ul>
+                    <li><a href="/agentic-ai/">AI Internship</a></li>
+                    <li><a href="/data-analytics/">Data Analytics Internship</a></li>
+                    <li><a href="/embedded-systems/">Embedded Systems</a></li>
+                    <li><a href="/iot-internship/">IoT Internship</a></li>
+                    <li><a href="/vlsi-internship/">VLSI Internship</a></li>
+                    <li><a href="/python-fullstack/">Python Full Stack</a></li>
+                    <li><a href="/core-java/">Core Java</a></li>
+                </ul>
+            </div>
+
+            <div class="lm-footer__col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="/about/">About Us</a></li>
+                    <li><a href="/blog/">Blog</a></li>
+                    <li><a href="/contact/">Contact</a></li>
+                    <li><a href="/summer-training-in-bangalore/">Training in Bangalore</a></li>
+                    <li><a href="/summer-training-in-hyderabad/">Training in Hyderabad</a></li>
+                    <li><a href="/winter-summer-training-kolkata/">Training in Kolkata</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="lm-footer__bottom">
+            <span>© {{ current_year }} Li-Mat Soft Solutions Pvt. Ltd. All rights reserved.</span>
+            <div class="lm-footer__bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Refund Policy</a>
+            </div>
+        </div>
+    </div>
+</footer>

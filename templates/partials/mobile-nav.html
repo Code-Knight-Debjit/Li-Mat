@@ -1,0 +1,53 @@
+{% load static %}
+<div class="lm-mobile-nav" id="lm-mobile-nav" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <div class="lm-mobile-nav__overlay" id="lm-mobile-overlay"></div>
+    <div class="lm-mobile-nav__panel">
+        <div class="lm-mobile-nav__header">
+            <img src="{% static 'assets/company-logo.png' %}" alt="Li-Mat Soft Solutions">
+            <button class="lm-mobile-nav__close" id="lm-mobile-close" aria-label="Close menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="lm-mobile-nav__links">
+            <a href="/" class="lm-mobile-nav__link">Home</a>
+            <div class="lm-mobile-nav__group-head">Internships <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="lm-mobile-nav__sub">
+                <a href="/summer-training-in-hyderabad/">Training Internship Hyderabad</a>
+                <a href="/summer-training-in-bangalore/">Training Internship Bangalore</a>
+                <a href="/winter-summer-training-kolkata/">Training Internship Kolkata</a>
+                <a href="#">Internship For CSE Students</a>
+                <a href="#">Internship For ECE Students</a>
+            </div>
+            <div class="lm-mobile-nav__group-head">All Courses <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="lm-mobile-nav__sub">
+                <a href="/digital-marketing/">Digital Marketing</a>
+                <a href="/data-science/">Data Science</a>
+                <a href="/machine-learning/">Machine Learning</a>
+                <a href="/cyber-security/">Cyber Security</a>
+                <a href="/fullstack-java/">Full Stack Java</a>
+                <a href="/mean-fullstack/">MEAN Stack</a>
+                <a href="/mern-fullstack/">MERN Stack</a>
+                <a href="/python-fullstack/">Python Full Stack</a>
+                <a href="/aws-training/">AWS Training</a>
+                <a href="/gcp-training/">GCP Training</a>
+                <a href="/azure-training/">Azure Training</a>
+            </div>
+            <div class="lm-mobile-nav__group-head">Placement &amp; AI <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="lm-mobile-nav__sub">
+                <a href="/agentic-ai/">Agentic AI</a>
+                <a href="/ds-algorithms/">DS &amp; Algorithms</a>
+                <a href="/product-based-companies/">Product Based Companies</a>
+                <a href="/service-based-companies/">Service Based Companies</a>
+                <a href="/data-analytics/">Data Analytics</a>
+                <a href="/core-java/">Core Java</a>
+            </div>
+            <a href="/about/" class="lm-mobile-nav__link">About</a>
+            <a href="/blog/" class="lm-mobile-nav__link">Blog</a>
+            <a href="/contact/" class="lm-mobile-nav__link">Contact</a>
+        </div>
+        <div class="lm-mobile-nav__cta-wrap">
+            <a href="/enroll/all-courses/" class="lm-btn lm-btn--primary" style="width:100%;justify-content:center;">Register Now</a>
+            <a href="tel:+918799488096" class="lm-btn lm-btn--outline" style="width:100%;justify-content:center;"><i class="fa-solid fa-phone"></i> +91 8799488096</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Search Results | Li-Mat Soft Solutions{% endblock %}
+{% block meta_description %}Search courses and pages across Li-Mat Soft Solutions.{% endblock %}
+
+{% block content %}
+<section class="lm-section lm-section--white" style="min-height:70vh;">
+    <div class="lm-container">
+        <div class="lm-text-center" style="max-width:820px;margin:0 auto;">
+            <div class="lm-section-label" style="justify-content:center;">Search</div>
+            <h1 class="lm-section-h2">Results for “{{ query|default:' ' }}”</h1>
+            <p class="lm-section-sub" style="margin-inline:auto;">{{ result_count }} result{{ result_count|pluralize }} found across the site.</p>
+        </div>
+
+        <div style="display:flex;justify-content:center;margin-top:1.5rem;">
+            <form action="{% url 'search' %}" method="get" style="width:min(760px,100%);display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;">
+                <div style="flex:1;min-width:240px;position:relative;">
+                    <i class="fa-solid fa-magnifying-glass" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--slate);"></i>
+                    <input type="search" name="q" value="{{ query }}" placeholder="What do you want to learn?" style="width:100%;height:58px;border:1px solid rgba(8,13,30,.14);border-radius:999px;padding:0 1rem 0 2.7rem;font-size:1rem;outline:none;background:var(--white);box-shadow:0 12px 30px rgba(15,23,42,.06);">
+                </div>
+                <button type="submit" class="lm-btn lm-btn--primary" style="height:58px;border-radius:999px;padding-inline:1.5rem;">Search</button>
+            </form>
+        </div>
+
+        {% if results %}
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.25rem;margin-top:2.25rem;">
+                {% for item in results %}
+                    <a href="/{{ item.slug }}/" style="display:block;background:var(--white);border:1px solid rgba(8,13,30,.08);border-radius:20px;padding:1.35rem;box-shadow:0 16px 36px rgba(15,23,42,.06);color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s;">
+                        <div style="display:inline-flex;align-items:center;gap:.45rem;padding:.28rem .65rem;border-radius:999px;background:rgba(59,130,246,.08);color:#2563eb;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;">{{ item.hero_label|default:item.kind }}</div>
+                        <h2 style="margin:.95rem 0 .5rem;font-family:var(--font-display);font-size:1.25rem;line-height:1.2;color:var(--navy);">{{ item.title }}</h2>
+                        <p style="margin:0;color:var(--slate);line-height:1.7;font-size:.94rem;">{{ item.description }}</p>
+                    </a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div style="max-width:680px;margin:2.5rem auto 0;background:var(--mist);border:1px solid rgba(8,13,30,.06);border-radius:20px;padding:2rem;text-align:center;">
+                <h2 style="font-family:var(--font-display);color:var(--navy);margin-bottom:.5rem;">No matching results</h2>
+                <p style="color:var(--slate);margin:0;">Try a course name like Data Science, Python Full Stack, AWS, or Cyber Security.</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,315 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ page.title }}{% endblock %}
+{% block meta_description %}{{ page.description }}{% endblock %}
+{% block extra_css %}
+    {% for css_file in page.extra_css %}
+        <link rel="stylesheet" href="{% static css_file %}">
+    {% endfor %}
+{% endblock %}
+
+{% block extra_js %}
+    {% for js_file in page.extra_js %}
+        <script src="{% static js_file %}" defer></script>
+    {% endfor %}
+{% endblock %}
+
+{% block content %}
+<section class="lm-hero lm-course-shell" style="min-height:80vh;" aria-labelledby="course-hero-heading">
+    <div class="lm-hero__bg" style="background:
+        radial-gradient(ellipse 60% 70% at 75% 55%, {{ page.accent_light }} 0%, transparent 55%),
+        radial-gradient(ellipse 40% 50% at 15% 25%, rgba(245,166,35,.07) 0%, transparent 50%);
+    " aria-hidden="true"></div>
+    <div class="lm-hero__grid-lines" aria-hidden="true"></div>
+
+    <div class="lm-container">
+        <div class="lm-hero__inner">
+            <div class="lm-hero__copy">
+                <div class="lm-hero__label lm-reveal" style="background:{{ page.accent_light }};border-color:{{ page.accent_color }}33;color:{{ page.accent_color }};">
+                    {{ page.hero_label }}
+                </div>
+                <h1 class="lm-hero__h1 lm-reveal lm-reveal--delay-1" id="course-hero-heading">{{ page.hero_title|safe }}</h1>
+                <h2 class="lm-reveal lm-reveal--delay-1" style="font-family:var(--font-display);font-size:1.05rem;font-weight:500;color:rgba(255,255,255,.5);margin-bottom:1rem;">{{ page.hero_subtitle }}</h2>
+                <p class="lm-hero__desc lm-reveal lm-reveal--delay-2">{{ page.hero_desc }}</p>
+                <div class="lm-hero__actions lm-reveal lm-reveal--delay-3">
+                    <a href="/enroll/{{ page.slug }}/" class="lm-btn lm-btn--primary lm-btn--lg">Enroll Now <span class="lm-btn__arrow"><i class="fa-solid fa-arrow-right"></i></span></a>
+                    <a href="https://wa.me/918799488096" class="lm-btn lm-btn--outline lm-btn--lg" style="color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.2);" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Free Demo</a>
+                </div>
+                <div class="lm-reveal lm-reveal--delay-4" style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.75rem;">
+                    <span style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius-pill);padding:.3rem .8rem;font-size:.78rem;color:rgba(255,255,255,.6);display:flex;align-items:center;gap:.35rem;">
+                        <i class="fa-regular fa-clock"></i> {{ page.duration }}
+                    </span>
+                    <span style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius-pill);padding:.3rem .8rem;font-size:.78rem;color:rgba(255,255,255,.6);display:flex;align-items:center;gap:.35rem;">
+                        <i class="fa-solid fa-laptop"></i> {{ page.mode }}
+                    </span>
+                    <span style="background:rgba(245,166,35,.12);border:1px solid rgba(245,166,35,.25);border-radius:var(--radius-pill);padding:.3rem .8rem;font-size:.78rem;color:var(--gold);display:flex;align-items:center;gap:.35rem;">
+                        <i class="fa-solid fa-certificate"></i> {{ page.certificate }}
+                    </span>
+                </div>
+            </div>
+
+            <div class="lm-hero__visual lm-reveal lm-reveal--delay-2" aria-hidden="true">
+                <div style="position:relative;width:100%;max-width:400px;margin:auto;">
+                    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:320px;height:320px;border:1px solid {{ page.accent_color }}22;border-radius:50%;"></div>
+                    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:420px;height:420px;border:1px solid {{ page.accent_color }}0f;border-radius:50%;"></div>
+                    <div style="width:160px;height:160px;border-radius:50%;background:linear-gradient(135deg,{{ page.accent_color }}22,{{ page.accent_color }}44);border:2px solid {{ page.accent_color }}33;display:flex;align-items:center;justify-content:center;margin:auto;font-size:4rem;color:{{ page.accent_color }};">
+                        <i class="fa-solid {{ page.hero_icon }}"></i>
+                    </div>
+                    <div class="lm-hero__stat-card lm-hero__stat-card--tl" style="left:-10%;top:5%;">
+                        <div class="stat-icon" style="color:{{ page.accent_color }};"><i class="fa-solid fa-chart-line"></i></div>
+                        <div class="stat-num">{{ page.stats.left }}</div>
+                        <div class="stat-label">{{ page.stats.left_label }}</div>
+                    </div>
+                    <div class="lm-hero__stat-card lm-hero__stat-card--br" style="right:-10%;bottom:5%;">
+                        <div class="stat-icon" style="color:var(--gold);"><i class="fa-solid fa-star"></i></div>
+                        <div class="stat-num">{{ page.stats.right }}</div>
+                        <div class="stat-label">{{ page.stats.right_label }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if page.highlights %}
+<div style="background:var(--white);border-bottom:1px solid rgba(8,13,30,.06);padding:1.25rem 0;">
+    <div class="lm-container">
+        <div style="display:flex;align-items:center;gap:2rem;flex-wrap:wrap;justify-content:center;">
+            {% for item in page.highlights %}
+                <div style="display:flex;align-items:center;gap:.5rem;font-size:.85rem;font-weight:600;color:var(--ink);">
+                    <i class="fa-solid {{ item.icon }}" style="color:{{ page.accent_color }};"></i>
+                    {{ item.text }}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<section class="lm-section lm-section--white">
+    <div class="lm-container">
+        <div class="lm-text-center lm-reveal">
+            <div class="lm-section-label" style="justify-content:center;">Overview</div>
+            <h2 class="lm-section-h2">{{ page.overview_title }}</h2>
+            <p class="lm-section-sub" style="margin-inline:auto;">{{ page.overview_body }}</p>
+        </div>
+    </div>
+</section>
+
+<section class="lm-section lm-section--cream" aria-labelledby="curriculum-heading">
+    <div class="lm-container lm-container--wide">
+        <div class="lm-course-layout">
+            <div>
+                {% include 'partials/curriculum-accordion.html' %}
+            </div>
+            <div>
+                {% include 'partials/admission-rail.html' %}
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if page.tools %}
+<section class="lm-section lm-section--white" aria-labelledby="tools-heading">
+    <div class="lm-container lm-text-center">
+        <div class="lm-reveal">
+            <div class="lm-section-label" style="justify-content:center;">Tech Stack</div>
+            <h2 class="lm-section-h2" id="tools-heading">Tools &amp; Technologies You'll Master</h2>
+        </div>
+        <div class="lm-reveal lm-reveal--delay-1" style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-top:2rem;">
+            {% for tool in page.tools %}
+                <div style="background:var(--mist);border:1px solid rgba(8,13,30,.07);border-radius:var(--radius-lg);padding:.9rem 1.4rem;display:flex;align-items:center;gap:.6rem;font-size:.85rem;font-weight:600;color:var(--ink);transition:all .2s;">
+                    {% if tool.icon %}<i class="fa-brands {{ tool.icon }}" style="font-size:1.2rem;"></i>{% endif %}
+                    {{ tool.name }}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<section class="lm-section lm-section--cream" aria-labelledby="why-course-heading">
+    <div class="lm-container">
+        <div class="lm-text-center lm-reveal">
+            <div class="lm-section-label" style="justify-content:center;">Why Li-Mat</div>
+            <h2 class="lm-section-h2" id="why-course-heading">Why Choose Li-Mat for This Course?</h2>
+        </div>
+        <div class="lm-why__grid lm-mt-3">
+            <div class="lm-why-card">
+                <div class="lm-why-card__icon" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe);color:#1d4ed8;"><i class="fa-solid fa-chalkboard-user"></i></div>
+                <h3>Expert Instructors</h3>
+                <p>Industry veterans with years of hands-on experience teach every module.</p>
+            </div>
+            <div class="lm-why-card">
+                <div class="lm-why-card__icon" style="background:linear-gradient(135deg,#dcfce7,#bbf7d0);color:#15803d;"><i class="fa-solid fa-laptop-code"></i></div>
+                <h3>Hands-On Projects</h3>
+                <p>Build practical portfolio work that employers can review and discuss.</p>
+            </div>
+            <div class="lm-why-card">
+                <div class="lm-why-card__icon" style="background:linear-gradient(135deg,#ffedd5,#fed7aa);color:#c2410c;"><i class="fa-solid fa-certificate"></i></div>
+                <h3>Certificate</h3>
+                <p>Complete the course and receive a certification aligned to the learning track.</p>
+            </div>
+            <div class="lm-why-card">
+                <div class="lm-why-card__icon" style="background:linear-gradient(135deg,#f3e8ff,#e9d5ff);color:#7e22ce;"><i class="fa-solid fa-briefcase"></i></div>
+                <h3>Placement Support</h3>
+                <p>Resume guidance, mock interviews, and placement support help students move forward.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="lm-section lm-section--white" aria-labelledby="training-options-heading">
+    <div class="lm-container">
+        <div class="lm-text-center lm-reveal">
+            <div class="lm-section-label" style="justify-content:center;">Training Options</div>
+            <h2 class="lm-section-h2" id="training-options-heading">Choose the Training Format That Fits You</h2>
+            <p class="lm-section-sub" style="margin-inline:auto;">Pick the learning track that matches your goals, schedule, and career path.</p>
+        </div>
+
+        <div class="lm-reveal lm-reveal--delay-1" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;margin-top:2.25rem;">
+            <div style="background:var(--white);border:1px solid rgba(8,13,30,.08);border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(15,23,42,.08);">
+                <div style="background:linear-gradient(135deg,#1d4ed8,#3b82f6);color:#fff;padding:1.3rem 1.4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;">
+                    <div>
+                        <div style="font-size:1.1rem;font-weight:700;letter-spacing:.02em;">ONLINE / OFFLINE BOOTCAMP</div>
+                        <div style="margin-top:.35rem;font-size:.9rem;opacity:.9;">Flexible batches for learners who want a structured bootcamp experience.</div>
+                    </div>
+                    <span style="background:#f59e0b;color:#1f2937;font-size:.75rem;font-weight:700;padding:.35rem .7rem;border-radius:999px;white-space:nowrap;">Preferred</span>
+                </div>
+                <div style="padding:1.4rem;">
+                    <ul style="list-style:none;padding:0;margin:0;display:grid;gap:.85rem;color:var(--slate);font-size:.95rem;line-height:1.6;">
+                        <li style="display:flex;gap:.7rem;align-items:flex-start;"><i class="fa-solid fa-check" style="color:#2563eb;margin-top:.2rem;"></i><span>Live instructor-led sessions with replay access.</span></li>
+                        <li style="display:flex;gap:.7rem;align-items:flex-start;"><i class="fa-solid fa-check" style="color:#2563eb;margin-top:.2rem;"></i><span>Designed for learners who want guided, job-focused training.</span></li>
+                        <li style="display:flex;gap:.7rem;align-items:flex-start;"><i class="fa-solid fa-check" style="color:#2563eb;margin-top:.2rem;"></i><span>Support from the team during the full training journey.</span></li>
+                    </ul>
+                    <div style="display:flex;flex-direction:column;gap:1rem;margin-top:1.5rem;">
+                        <div style="font-size:.9rem;color:var(--slate);">
+                            <span style="display:block;font-weight:600;color:var(--ink);">Best for learners who want flexibility and structure</span>
+                        </div>
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+                            <div style="display:flex;align-items:baseline;gap:.5rem;min-width:110px;flex-wrap:wrap;">
+                                <span style="font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);">Course Fee: </span>
+                                <span style="font-size:1.35rem;font-weight:800;color:var(--ink);">₹15,000</span>
+                            </div>
+                            <a href="/enroll/{{ page.slug }}/" class="lm-btn lm-btn--primary">Enroll Now <span class="lm-btn__arrow"><i class="fa-solid fa-arrow-right"></i></span></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background:var(--white);border:1px solid rgba(8,13,30,.08);border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(15,23,42,.08);">
+                <div style="background:linear-gradient(135deg,#e0ecff,#f5f9ff);color:var(--navy);padding:1.3rem 1.4rem;">
+                    <div style="font-size:1.1rem;font-weight:700;letter-spacing:.02em;">COLLEGE CAMPUS TRAINING</div>
+                    <div style="margin-top:.35rem;font-size:.9rem;color:var(--slate);">Support for college students preparing for placements and interviews.</div>
+                </div>
+                <div style="padding:1.4rem;">
+                    <ul style="list-style:none;padding:0;margin:0;display:grid;gap:.85rem;color:var(--slate);font-size:.95rem;line-height:1.6;">
+                        <li style="display:flex;gap:.7rem;align-items:flex-start;"><i class="fa-solid fa-check" style="color:#2563eb;margin-top:.2rem;"></i><span>Placement preparation with interview and resume support.</span></li>
+                        <li style="display:flex;gap:.7rem;align-items:flex-start;"><i class="fa-solid fa-check" style="color:#2563eb;margin-top:.2rem;"></i><span>Ideal for institutions and student groups.</span></li>
+                        <li style="display:flex;gap:.7rem;align-items:flex-start;"><i class="fa-solid fa-check" style="color:#2563eb;margin-top:.2rem;"></i><span>Custom guidance based on college requirements.</span></li>
+                        <li style="display:flex;gap:.7rem;align-items:flex-start;"><i class="fa-solid fa-check" style="color:#2563eb;margin-top:.2rem;"></i><span>Dedicated session planning for campus drives and interview prep.</span></li>
+                        <li style="display:flex;gap:.7rem;align-items:flex-start;"><i class="fa-solid fa-check" style="color:#2563eb;margin-top:.2rem;"></i><span>Flexible options for seminar-based, workshop-based, or full batch training.</span></li>
+                    </ul>
+                    <div style="margin-top:1.5rem;display:flex;justify-content:flex-end;">
+                        <a href="https://wa.me/918799488096" class="lm-btn lm-btn--outline" target="_blank" rel="noopener">Contact for More Info</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if page.placements %}
+<section class="lm-section lm-section--white" aria-labelledby="placements-heading">
+    <div class="lm-container lm-text-center">
+        <div class="lm-reveal">
+            <div class="lm-section-label" style="justify-content:center;">Placement Partners</div>
+            <h2 class="lm-section-h2" id="placements-heading">Our Students Work At</h2>
+            <p class="lm-section-sub" style="margin-inline:auto;">Top companies that recruit our graduates.</p>
+        </div>
+        <div class="lm-placement-marquee lm-reveal lm-reveal--delay-1" aria-label="Placement partners carousel">
+            <div class="lm-placement-marquee__track">
+                <div class="lm-placement-marquee__group">
+                    {% for logo in page.placements %}
+                        <div class="lm-placement-logo{% if 'ICICI' in logo %} lm-placement-logo--icici{% endif %}">
+                            <img src="{% static logo %}" alt="Placement company" loading="lazy">
+                        </div>
+                    {% endfor %}
+                    <div class="lm-placement-logo lm-placement-logo--brand lm-placement-logo--google" aria-label="Google">
+                        <span class="lm-google-logo" aria-hidden="true">
+                            <span style="color:#4285f4;">G</span><span style="color:#ea4335;">o</span><span style="color:#fbbc05;">o</span><span style="color:#4285f4;">g</span><span style="color:#34a853;">l</span><span style="color:#ea4335;">e</span>
+                        </span>
+                    </div>
+                    <div class="lm-placement-logo lm-placement-logo--brand lm-placement-logo--amazon" aria-label="Amazon">
+                        <span class="lm-amazon-logo" aria-hidden="true">
+                            <span class="lm-amazon-logo__text">amazon</span>
+                            <span class="lm-amazon-logo__smile"></span>
+                        </span>
+                    </div>
+                </div>
+                <div class="lm-placement-marquee__group" aria-hidden="true">
+                    {% for logo in page.placements %}
+                        <div class="lm-placement-logo{% if 'ICICI' in logo %} lm-placement-logo--icici{% endif %}">
+                            <img src="{% static logo %}" alt="" loading="lazy">
+                        </div>
+                    {% endfor %}
+                    <div class="lm-placement-logo lm-placement-logo--brand lm-placement-logo--google" aria-hidden="true">
+                        <span class="lm-google-logo">
+                            <span style="color:#4285f4;">G</span><span style="color:#ea4335;">o</span><span style="color:#fbbc05;">o</span><span style="color:#4285f4;">g</span><span style="color:#34a853;">l</span><span style="color:#ea4335;">e</span>
+                        </span>
+                    </div>
+                    <div class="lm-placement-logo lm-placement-logo--brand lm-placement-logo--amazon" aria-hidden="true">
+                        <span class="lm-amazon-logo">
+                            <span class="lm-amazon-logo__text">amazon</span>
+                            <span class="lm-amazon-logo__smile"></span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% if page.faq %}
+<section class="lm-section lm-section--cream" aria-labelledby="faq-heading">
+    <div class="lm-container">
+        <div style="max-width:760px;margin:0 auto;">
+            <div class="lm-text-center lm-reveal" style="margin-bottom:2.5rem;">
+                <div class="lm-section-label" style="justify-content:center;">FAQ</div>
+                <h2 class="lm-section-h2" id="faq-heading">Frequently Asked Questions</h2>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:.75rem;">
+                {% for item in page.faq %}
+                    <div class="lm-reveal lm-reveal--delay-1" style="background:var(--white);border:1px solid rgba(8,13,30,.07);border-radius:var(--radius-lg);overflow:hidden;">
+                        <button style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.4rem;font-size:.93rem;font-weight:600;color:var(--navy);background:none;border:none;cursor:pointer;text-align:left;gap:1rem;font-family:var(--font-display);">
+                            <span>{{ item.q }}</span>
+                            <i class="fa-solid fa-plus" style="transition:transform .25s;flex-shrink:0;font-size:.85rem;color:{{ page.accent_color }};"></i>
+                        </button>
+                        <div style="padding:0 1.4rem 1.2rem;font-size:.9rem;color:var(--slate);line-height:1.7;border-top:1px solid rgba(8,13,30,.06);">
+                            <div style="padding-top:.9rem;">{{ item.a }}</div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<section class="lm-cta-strip">
+    <div class="lm-container">
+        <div class="lm-cta-strip__inner">
+            <div class="lm-reveal">
+                <div class="lm-cta-strip__eyebrow">Limited Seats — Next Cohort Filling Fast</div>
+                <h2 class="lm-cta-strip__h2">Ready to start your learning journey?</h2>
+            </div>
+            <div class="lm-reveal lm-reveal--delay-1" style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center;">
+                <a href="/enroll/{{ page.slug }}/" class="lm-btn lm-btn--gold lm-btn--lg lm-btn--pill">Enroll Now <span class="lm-btn__arrow"><i class="fa-solid fa-arrow-right"></i></span></a>
+                <a href="https://wa.me/918799488096" class="lm-btn lm-btn--outline lm-btn--lg lm-btn--pill" style="color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.2);" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp Us</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

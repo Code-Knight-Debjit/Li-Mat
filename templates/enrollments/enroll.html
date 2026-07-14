@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}Enroll in {{ course_name }} | Li-Mat Soft Solutions{% endblock %}
+{% block meta_description %}Register for {{ course_name }} at Li-Mat Soft Solutions. Industry-focused training in Bengaluru with placement support and certification.{% endblock %}
+
+{% block content %}
+<div class="lm-enroll-hero">
+    <div class="lm-container lm-reveal">
+        <div class="lm-hero__label" style="margin-bottom:1rem;display:inline-flex;"><i class="fa-solid fa-graduation-cap"></i> Enroll Now</div>
+        <h1>{{ course_name }}</h1>
+        <p>Complete the form below and our team will reach out within 24 hours.</p>
+    </div>
+</div>
+
+<div class="lm-enroll-body">
+    <div class="lm-container">
+        <div class="lm-enroll-wrap">
+            <div class="lm-enroll-form-card lm-reveal">
+                <h2>Your Details</h2>
+                <p class="sub">All fields marked * are required.</p>
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="lm-alert-success" role="alert"><i class="fa-solid fa-circle-check"></i> {{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+
+                <form id="lm-enroll-form" action="/enroll/" method="POST" novalidate>
+                    {% csrf_token %}
+                    <div class="lm-form-grid-2">
+                        <div class="lm-field">{{ form.name.label_tag }}{{ form.name }}{% if form.name.errors %}<div class="lm-alert-error">{{ form.name.errors|striptags }}</div>{% endif %}</div>
+                        <div class="lm-field">{{ form.email.label_tag }}{{ form.email }}{% if form.email.errors %}<div class="lm-alert-error">{{ form.email.errors|striptags }}</div>{% endif %}</div>
+                        <div class="lm-field">{{ form.phone.label_tag }}{{ form.phone }}{% if form.phone.errors %}<div class="lm-alert-error">{{ form.phone.errors|striptags }}</div>{% endif %}</div>
+                        <div class="lm-field">{{ form.location.label_tag }}{{ form.location }}{% if form.location.errors %}<div class="lm-alert-error">{{ form.location.errors|striptags }}</div>{% endif %}</div>
+                        <div class="lm-field">
+                            {{ form.qualification.label_tag }}{{ form.qualification }}
+                        </div>
+                        <div class="lm-field">
+                            {{ form.experience.label_tag }}{{ form.experience }}
+                        </div>
+                        <div class="lm-field full">{{ form.course.label_tag }}{{ form.course }}{% if form.course.errors %}<div class="lm-alert-error">{{ form.course.errors|striptags }}</div>{% endif %}</div>
+                        <div class="lm-field">{{ form.mode.label_tag }}{{ form.mode }}{% if form.mode.errors %}<div class="lm-alert-error">{{ form.mode.errors|striptags }}</div>{% endif %}</div>
+                        <div class="lm-field">{{ form.how_heard.label_tag }}{{ form.how_heard }}</div>
+                        <div class="lm-field full">{{ form.college_office.label_tag }}{{ form.college_office }}{% if form.college_office.errors %}<div class="lm-alert-error">{{ form.college_office.errors|striptags }}</div>{% endif %}</div>
+                        <div class="lm-field">{{ form.branch.label_tag }}{{ form.branch }}{% if form.branch.errors %}<div class="lm-alert-error">{{ form.branch.errors|striptags }}</div>{% endif %}</div>
+                        <div class="lm-field">{{ form.semester.label_tag }}{{ form.semester }}{% if form.semester.errors %}<div class="lm-alert-error">{{ form.semester.errors|striptags }}</div>{% endif %}</div>
+                        <div class="lm-field full">{{ form.message.label_tag }}{{ form.message }}</div>
+                        <div class="lm-field full" style="display:flex;align-items:center;gap:.6rem;">
+                            {{ form.terms }}
+                            <label for="id_terms" style="margin:0;color:var(--slate);font-size:.9rem;">I agree to be contacted about this course.</label>
+                        </div>
+                    </div>
+
+                    <input type="hidden" name="course" value="{{ course_slug }}">
+
+                    <button type="submit" class="lm-btn lm-btn--primary lm-btn--lg" style="width:100%;justify-content:center;margin-top:.5rem;">
+                        Submit Enrollment Request
+                        <span class="lm-btn__arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                    </button>
+
+                    <p style="text-align:center;font-size:.78rem;color:var(--slate);margin-top:.9rem;">
+                        <i class="fa-solid fa-lock" style="color:var(--gold);"></i>
+                        Your information is secure and will never be shared.
+                    </p>
+                </form>
+            </div>
+
+            <aside class="lm-enroll-sidebar-card lm-reveal lm-reveal--delay-1">
+                <h3>Course Investment</h3>
+                <div class="lm-price-row"><span class="label">Original Fee</span><span class="val" style="text-decoration:line-through;opacity:.5;">₹{{ fees|floatformat:0 }}</span></div>
+                <div class="lm-price-row"><span class="label">Discount</span><span class="val" style="color:var(--gold);">{{ discount }}% OFF</span></div>
+                <div class="lm-price-total"><span class="label">You Pay</span><span class="val">₹{{ fees_after_discount|floatformat:0 }}</span></div>
+                <div style="background:rgba(245,166,35,.1);border:1px solid rgba(245,166,35,.25);border-radius:var(--radius-md);padding:.75rem 1rem;margin-top:1.25rem;font-size:.8rem;color:rgba(255,255,255,.6);display:flex;align-items:center;gap:.5rem;"><i class="fa-solid fa-fire" style="color:var(--gold);"></i> Limited-time offer — prices may increase after this cohort fills.</div>
+                <ul class="lm-enroll-perks lm-mt-2">
+                    <li><i class="fa-solid fa-check"></i> Industry-certified instructors</li>
+                    <li><i class="fa-solid fa-check"></i> Hands-on real-world projects</li>
+                    <li><i class="fa-solid fa-check"></i> Globally recognized certificate</li>
+                    <li><i class="fa-solid fa-check"></i> Dedicated placement support</li>
+                    <li><i class="fa-solid fa-check"></i> Resume + interview coaching</li>
+                    <li><i class="fa-solid fa-check"></i> Lifetime access to study materials</li>
+                    <li><i class="fa-solid fa-check"></i> Both online and offline options</li>
+                </ul>
+                <div style="margin-top:2rem;border-top:1px solid rgba(255,255,255,.1);padding-top:1.25rem;">
+                    <p style="font-size:.8rem;color:rgba(255,255,255,.4);margin-bottom:.75rem;">Have questions? Talk to us directly:</p>
+                    <a href="https://wa.me/918799488096" class="lm-btn lm-btn--gold" style="width:100%;justify-content:center;" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp Us</a>
+                    <a href="tel:+918799488096" class="lm-btn lm-btn--outline" style="width:100%;justify-content:center;margin-top:.65rem;color:rgba(255,255,255,.6);border-color:rgba(255,255,255,.15);">Call Us</a>
+                </div>
+            </aside>
+        </div>
+    </div>
+</div>
+{% endblock %}

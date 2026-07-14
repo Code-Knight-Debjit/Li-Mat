@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ page.title }}{% endblock %}
+{% block meta_description %}{{ page.description }}{% endblock %}
+
+{% block content %}
+<section class="lm-page-header">
+    <div class="lm-container lm-page-header__inner">
+        <h1>{{ page.page_heading|default:page.title }}</h1>
+        <div class="lm-breadcrumb">
+            <a href="/">Home</a>
+            <i class="fa-solid fa-chevron-right"></i>
+            <span>{{ page.page_heading|default:page.title }}</span>
+        </div>
+        {% if page.page_subtitle %}
+            <p class="lm-section-sub lm-section-sub--light" style="margin:1rem auto 0;max-width:760px;">{{ page.page_subtitle }}</p>
+        {% endif %}
+    </div>
+</section>
+
+<section class="lm-section lm-section--white">
+    <div class="lm-container" style="max-width:960px;">
+        {% for section in page.sections %}
+            <article style="background:var(--white);border:1px solid rgba(8,13,30,.07);border-radius:var(--radius-xl);padding:1.5rem;margin-bottom:1rem;box-shadow:var(--shadow-sm);">
+                <h2 class="lm-section-h2" style="font-size:1.5rem;margin-bottom:.75rem;">{{ section.title }}</h2>
+                <p style="color:var(--slate);line-height:1.8;">{{ section.body }}</p>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

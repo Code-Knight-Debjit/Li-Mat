@@ -1,0 +1,487 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+{% block meta_description %}{{ description }}{% endblock %}
+{% block extra_css %}
+    <link rel="canonical" href="/">
+    <link rel="stylesheet" href="{% static 'css/category-slideshow.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/category-slideshow.js' %}" defer></script>
+{% endblock %}
+
+{% block content %}
+<main>
+
+<section class="lm-hero" aria-labelledby="hero-heading">
+    <div class="lm-hero__bg" aria-hidden="true"></div>
+    <div class="lm-hero__grid-lines" aria-hidden="true"></div>
+
+    <div class="lm-container">
+        <div class="lm-hero__inner">
+
+            <div class="lm-hero__copy">
+                <div class="lm-hero__label lm-reveal">
+                    Learn Today. Lead Tomorrow.
+                </div>
+
+                <h1 class="lm-hero__h1 lm-reveal lm-reveal--delay-1" id="hero-heading">
+                    Future-Ready Courses<br>
+                    For <em>Students</em> &amp;<br>
+                    <em>Professionals</em>
+                </h1>
+
+                <p class="lm-hero__desc lm-reveal lm-reveal--delay-2">
+                    Upgrade your skills with industry-focused courses designed for students
+                    and working professionals. From Cyber Security to Digital Technologies,
+                    our hands-on training programs build real-world expertise and accelerate
+                    your career growth.
+                </p>
+
+                <div class="lm-hero__actions lm-reveal lm-reveal--delay-3">
+                    <a href="#courses" class="lm-btn lm-btn--primary lm-btn--lg">
+                        Enroll Now <span class="lm-btn__arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                    </a>
+                    <a href="#why-choose" class="lm-btn lm-btn--outline lm-btn--lg" style="color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.2);">
+                        Know More <i class="fa-solid fa-play" style="font-size:.75rem;"></i>
+                    </a>
+                </div>
+
+                <div class="lm-hero__trust lm-reveal lm-reveal--delay-4">
+                    <div class="lm-hero__trust-avatars" aria-hidden="true">
+                        <span>AK</span><span>PR</span><span>SM</span><span>VR</span>
+                    </div>
+                    <div class="lm-hero__trust-text">
+                        <strong>500+ Students Trained</strong>
+                        Trusted by learners across India
+                    </div>
+                </div>
+            </div>
+
+            <div class="lm-hero__visual lm-reveal lm-reveal--delay-2">
+
+                <div class="lm-hero__stat-card lm-hero__stat-card--tl">
+                    <div class="stat-icon"><i class="fa-solid fa-star"></i></div>
+                    <div class="stat-num lm-counter" data-target="4.9" data-suffix="/5">4.9/5</div>
+                    <div class="stat-label">Google Rating</div>
+                </div>
+                <div class="lm-hero__img-wrap">
+                    <div class="lm-hero__img-frame">
+                        <img
+                            src="{% static 'assets/Hero 1.png' %}"
+                            alt="Li-Mat student learning technology skills"
+                            loading="eager"
+                        >
+                    </div>
+                </div>
+
+                <div class="lm-hero__stat-card lm-hero__stat-card--br">
+                    <div class="lm-hero__review-pill">
+                        <div>
+                            <div class="rev-num lm-counter" data-target="50" data-suffix="+">50+</div>
+                            <div class="stat-label">Courses Available</div>
+                        </div>
+                        <div style="width:1px;height:40px;background:rgba(255,255,255,.15);margin:0 .5rem;"></div>
+                        <div>
+                            <div class="stars">★★★★★</div>
+                            <div class="rev-src">Top Rated Institute</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="category-slideshow" role="region" aria-roledescription="carousel" aria-label="Course categories">
+    <div class="cs-loading" aria-hidden="false">
+        <div class="cs-loading-track">
+            <div class="cs-skeleton" aria-hidden="true"><div class="cs-skeleton__icon"></div><div class="cs-skeleton__text"></div></div>
+            <div class="cs-skeleton" aria-hidden="true"><div class="cs-skeleton__icon"></div><div class="cs-skeleton__text"></div></div>
+            <div class="cs-skeleton" aria-hidden="true"><div class="cs-skeleton__icon"></div><div class="cs-skeleton__text"></div></div>
+            <div class="cs-skeleton" aria-hidden="true"><div class="cs-skeleton__icon"></div><div class="cs-skeleton__text"></div></div>
+            <div class="cs-skeleton" aria-hidden="true"><div class="cs-skeleton__icon"></div><div class="cs-skeleton__text"></div></div>
+            <div class="cs-skeleton" aria-hidden="true"><div class="cs-skeleton__icon"></div><div class="cs-skeleton__text"></div></div>
+        </div>
+    </div>
+
+    <div class="lm-cats__source" aria-hidden="true" style="display:none;">
+        <a href="/aws-training/" class="lm-cats__item">
+            <i class="fa-brands fa-aws" style="color:#ff9900;"></i> Cloud Computing
+        </a>
+        <a href="/data-science/" class="lm-cats__item">
+            <i class="fa-solid fa-database" style="color:#22c55e;"></i> Data Science
+        </a>
+        <a href="/cyber-security/" class="lm-cats__item">
+            <i class="fa-solid fa-shield-halved" style="color:#ef4444;"></i> Cyber Security
+        </a>
+        <a href="/machine-learning/" class="lm-cats__item">
+            <i class="fa-solid fa-brain" style="color:#a855f7;"></i> Machine Learning
+        </a>
+        <a href="/digital-marketing/" class="lm-cats__item">
+            <i class="fa-solid fa-bullhorn" style="color:#f97316;"></i> Digital Marketing
+        </a>
+        <a href="/python-fullstack/" class="lm-cats__item">
+            <i class="fa-solid fa-layer-group" style="color:#14b8a6;"></i> Full Stack Dev
+        </a>
+        <a href="/agentic-ai/" class="lm-cats__item">
+            <i class="fa-solid fa-robot" style="color:#6366f1;"></i> Agentic AI
+        </a>
+        <a href="/embedded-systems/" class="lm-cats__item">
+            <i class="fa-solid fa-microchip" style="color:#64748b;"></i> Embedded Systems
+        </a>
+        <a href="/vlsi-internship/" class="lm-cats__item">
+            <i class="fa-solid fa-sitemap" style="color:#0ea5e9;"></i> VLSI Design
+        </a>
+    </div>
+
+    <div class="cs-viewport" aria-hidden="true"></div>
+</div>
+
+<section class="lm-section lm-section--white" id="courses" aria-labelledby="courses-heading">
+    <div class="lm-container">
+        <div class="lm-flex-between lm-reveal">
+            <div>
+                <div class="lm-section-label">Top Programs</div>
+                <h2 class="lm-section-h2" id="courses-heading">Explore Our Top Programs</h2>
+                <p class="lm-section-sub">Industry-aligned courses built with real-world outcomes in mind.</p>
+            </div>
+            <a href="/enroll/all-courses/" class="lm-btn lm-btn--outline" style="flex-shrink:0;">
+                View All <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="lm-courses__layout">
+
+            <aside class="lm-sidebar lm-reveal" aria-label="Course categories">
+                <div class="lm-sidebar__group">
+                    <div class="lm-sidebar__head" tabindex="0" role="button" aria-expanded="true">
+                        Offline / Online Courses <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="lm-sidebar__items">
+                        <a href="/digital-marketing/" class="lm-sidebar__link">Digital Marketing</a>
+                        <a href="/data-science/" class="lm-sidebar__link">Data Science</a>
+                        <a href="/machine-learning/" class="lm-sidebar__link">Machine Learning</a>
+                        <a href="/cyber-security/" class="lm-sidebar__link">Cyber Security</a>
+                        <a href="/fullstack-java/" class="lm-sidebar__link">Full Stack JAVA</a>
+                        <a href="/mean-fullstack/" class="lm-sidebar__link">MEAN Stack</a>
+                        <a href="/mern-fullstack/" class="lm-sidebar__link">MERN Stack</a>
+                        <a href="/aws-training/" class="lm-sidebar__link">Cloud Computing</a>
+                    </div>
+                </div>
+                <div class="lm-sidebar__group">
+                    <div class="lm-sidebar__head" tabindex="0" role="button" aria-expanded="false">
+                        Placement Oriented <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="lm-sidebar__items">
+                        <a href="/ds-algorithms/" class="lm-sidebar__link">DS &amp; Algorithms</a>
+                        <a href="/product-based-companies/" class="lm-sidebar__link">Product Based Companies</a>
+                        <a href="/service-based-companies/" class="lm-sidebar__link">Service Based Companies</a>
+                    </div>
+                </div>
+                <div class="lm-sidebar__group">
+                    <div class="lm-sidebar__head" tabindex="0" role="button" aria-expanded="false">
+                        Global Certification <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="lm-sidebar__items">
+                        <a href="/ceh-cyber-security/" class="lm-sidebar__link">CEH Certification</a>
+                        <a href="/cissp-cyber-security/" class="lm-sidebar__link">CISSP Certification</a>
+                        <a href="#" class="lm-sidebar__link">Syllabus &amp; Certifications</a>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="lm-courses__grid">
+
+                <article class="lm-card lm-reveal">
+                    <div class="lm-card__img">
+                        <img src="{% static 'assets/Data analytics.jpeg' %}" alt="Generative AI and Machine Learning course" loading="lazy">
+                        <div class="lm-card__badge">
+                            <img src="{% static 'assets/company-logo.png' %}" alt="IIT Delhi">
+                            <span style="font-size:.62rem;font-weight:700;line-height:1.2;color:#1a1a1a;">IIT Delhi<br>Innovation Hub</span>
+                        </div>
+                    </div>
+                    <div class="lm-card__body">
+                        <h3 class="lm-card__title">Professional Certificate in Generative AI and Machine Learning</h3>
+                        <div class="lm-card__meta">
+                            <div class="lm-card__meta-row">
+                                <i class="fa-regular fa-clock"></i>
+                                <span>Duration: <strong>11 Months</strong></span>
+                            </div>
+                            <div class="lm-card__meta-row">
+                                <i class="fa-regular fa-calendar"></i>
+                                <span>Starts: <strong>4th Mar '26</strong></span>
+                            </div>
+                        </div>
+                        <a href="/agentic-ai/" class="lm-card__cta">
+                            View Program <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="lm-card lm-reveal lm-reveal--delay-1">
+                    <div class="lm-card__img">
+                        <img src="{% static 'assets/image 7.png' %}" alt="Generative AI course IIT Kanpur" loading="lazy">
+                        <div class="lm-card__badge">
+                            <img src="{% static 'assets/company-logo.png' %}" alt="IIT Kanpur">
+                            <span style="font-size:.62rem;font-weight:700;line-height:1.2;color:#1a1a1a;">E&amp;ICT<br>IIT Kanpur</span>
+                        </div>
+                    </div>
+                    <div class="lm-card__body">
+                        <h3 class="lm-card__title">Professional Certificate Course in Generative AI and Machine Learning</h3>
+                        <div class="lm-card__meta">
+                            <div class="lm-card__meta-row">
+                                <i class="fa-regular fa-clock"></i>
+                                <span>Duration: <strong>11 Months</strong></span>
+                            </div>
+                            <div class="lm-card__meta-row">
+                                <i class="fa-regular fa-calendar"></i>
+                                <span>Starts: <strong>12th Mar '26</strong></span>
+                            </div>
+                        </div>
+                        <a href="/agentic-ai/" class="lm-card__cta">
+                            View Program <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="lm-card lm-reveal lm-reveal--delay-2">
+                    <div class="lm-card__img">
+                        <img src="{% static 'assets/image 8.png' %}" alt="Microsoft AI Engineer Program" loading="lazy">
+                        <div class="lm-card__badge">
+                            <img src="{% static 'assets/Microsoft.png' %}" alt="Microsoft">
+                            <span style="font-size:.78rem;font-weight:700;color:#1a1a1a;">Microsoft</span>
+                        </div>
+                    </div>
+                    <div class="lm-card__body">
+                        <h3 class="lm-card__title">Microsoft AI Engineer Program</h3>
+                        <div class="lm-card__meta">
+                            <div class="lm-card__meta-row">
+                                <i class="fa-regular fa-clock"></i>
+                                <span>Duration: <strong>6 Months</strong></span>
+                            </div>
+                            <div class="lm-card__meta-row">
+                                <i class="fa-regular fa-calendar"></i>
+                                <span>Starts: <strong>3rd Mar '26</strong></span>
+                            </div>
+                        </div>
+                        <a href="/agentic-ai/" class="lm-card__cta">
+                            View Program <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="lm-cta-strip" aria-labelledby="cta-heading">
+    <div class="lm-container">
+        <div class="lm-cta-strip__inner">
+            <div class="lm-reveal">
+                <div class="lm-cta-strip__eyebrow">We Carry More Than Just Good Coding Skills</div>
+                <h2 class="lm-cta-strip__h2" id="cta-heading">
+                    Let's build your career together — Learn, Implement and Achieve
+                </h2>
+            </div>
+            <div class="lm-reveal lm-reveal--delay-1">
+                <a href="/enroll/all-courses/" class="lm-btn lm-btn--gold lm-btn--lg lm-btn--pill">
+                    Register Now <span class="lm-btn__arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="lm-section lm-section--white" aria-labelledby="cert-heading">
+    <div class="lm-container">
+        <div class="lm-cert-wrap lm-reveal">
+            <div class="lm-cert__head">
+                <h2 id="cert-heading">
+                    <i class="fa-solid fa-trophy" style="color:var(--gold);"></i>
+                    Prepare for an industry certification exam
+                    <i class="fa-solid fa-arrow-right" style="font-size:1rem;"></i>
+                </h2>
+                <a href="/enroll/certifications/" class="lm-btn lm-btn--sm" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);">
+                    View All
+                </a>
+            </div>
+            <div class="lm-cert__grid">
+
+                <a href="#" class="lm-cert-card">
+                    <div class="lm-cert-card__img"><div class="cert-mock-1"></div></div>
+                    <div class="lm-cert-card__body">
+                        <div class="lm-cert-card__provider">
+                            <i class="fa-solid fa-circle" style="font-size:.4rem;color:#8b5cf6;"></i> Pearson
+                        </div>
+                        <div class="lm-cert-card__title">PMP Certification Preparation</div>
+                        <div class="lm-cert-card__rating">
+                            <i class="fa-solid fa-star"></i> 4.6 · Specialization
+                        </div>
+                    </div>
+                </a>
+
+                <a href="/ceh-cyber-security/" class="lm-cert-card">
+                    <div class="lm-cert-card__img"><div class="cert-mock-2"><i class="fa-solid fa-lock"></i></div></div>
+                    <div class="lm-cert-card__body">
+                        <div class="lm-cert-card__provider">
+                            <i class="fa-solid fa-circle" style="font-size:.4rem;color:#0ea5e9;"></i> Li-Mat
+                        </div>
+                        <div class="lm-cert-card__title">CompTIA Security+ Certification Preparation</div>
+                        <div class="lm-cert-card__rating">
+                            <i class="fa-solid fa-star"></i> 4.6 · Specialization
+                        </div>
+                    </div>
+                </a>
+
+                <a href="/cissp-cyber-security/" class="lm-cert-card">
+                    <div class="lm-cert-card__img"><div class="cert-mock-3"></div></div>
+                    <div class="lm-cert-card__body">
+                        <div class="lm-cert-card__provider">
+                            <i class="fa-solid fa-circle" style="font-size:.4rem;color:#ef4444;"></i> Packt
+                        </div>
+                        <div class="lm-cert-card__title">CISSP Certified Information Systems Security Professional</div>
+                        <div class="lm-cert-card__rating">
+                            <i class="fa-solid fa-star"></i> 4.8 · Specialization
+                        </div>
+                    </div>
+                </a>
+
+                <a href="/aws-training/" class="lm-cert-card">
+                    <div class="lm-cert-card__img" style="position:relative;">
+                        <div class="cert-mock-4"><i class="fa-brands fa-aws"></i></div>
+                        <div class="cert-popular"><i class="fa-solid fa-arrow-trend-up"></i> POPULAR</div>
+                    </div>
+                    <div class="lm-cert-card__body">
+                        <div class="lm-cert-card__provider">
+                            <i class="fa-brands fa-aws" style="color:#ff9900;"></i> Amazon Web Services
+                        </div>
+                        <div class="lm-cert-card__title">AWS Cloud Solutions Architect</div>
+                        <div class="lm-cert-card__rating">
+                            <i class="fa-solid fa-star"></i> 4.8 · Professional Certificate
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="lm-section lm-section--cream" id="why-choose" aria-labelledby="why-heading">
+    <div class="lm-container">
+        <div class="lm-text-center lm-reveal">
+            <div class="lm-section-label" style="justify-content:center;">Why Us</div>
+            <h2 class="lm-section-h2" id="why-heading">Why Students Choose Us</h2>
+            <p class="lm-section-sub">
+                We go beyond traditional learning to offer a truly transformative experience.
+            </p>
+        </div>
+
+        <div class="lm-why__grid lm-mt-3">
+
+            <div class="lm-why-card lm-reveal">
+                <div class="lm-why-card__icon" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe);color:#1d4ed8;">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                </div>
+                <h3>Expert Instructors</h3>
+                <p>Learn from industry professionals with years of real-world experience in their domains.</p>
+            </div>
+
+            <div class="lm-why-card lm-reveal lm-reveal--delay-1">
+                <div class="lm-why-card__icon" style="background:linear-gradient(135deg,#ffedd5,#fed7aa);color:#c2410c;">
+                    <i class="fa-solid fa-laptop-code"></i>
+                </div>
+                <h3>Hands-On Projects</h3>
+                <p>Work on real-world projects to build a portfolio that showcases your practical skills.</p>
+            </div>
+
+            <div class="lm-why-card lm-reveal lm-reveal--delay-2">
+                <div class="lm-why-card__icon" style="background:linear-gradient(135deg,#dcfce7,#bbf7d0);color:#15803d;">
+                    <i class="fa-solid fa-certificate"></i>
+                </div>
+                <h3>Industry Certification</h3>
+                <p>Earn globally recognized certifications that validate your expertise and boost your resume.</p>
+            </div>
+
+            <div class="lm-why-card lm-reveal lm-reveal--delay-3">
+                <div class="lm-why-card__icon" style="background:linear-gradient(135deg,#f3e8ff,#e9d5ff);color:#7e22ce;">
+                    <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <h3>Placement Support</h3>
+                <p>Dedicated career guidance, resume building, and interview preparation sessions.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="lm-section lm-section--dark" aria-label="Our achievements">
+    <div class="lm-container">
+        <div class="lm-text-center lm-reveal">
+            <div class="lm-section-label" style="color:rgba(255,255,255,.4);justify-content:center;">Our Numbers</div>
+            <h2 class="lm-section-h2" style="color:#fff;">Trusted by Learners Across India</h2>
+            <p class="lm-section-sub lm-section-sub--light" style="margin-inline:auto;">Real results, real students, real careers.</p>
+        </div>
+        <div class="lm-stats__grid lm-reveal lm-reveal--delay-1">
+            <div class="lm-stat">
+                <div class="lm-stat__num">
+                    <span class="lm-counter" data-target="50" data-suffix="+">50+</span>
+                </div>
+                <div class="lm-stat__label">Courses Offered</div>
+            </div>
+            <div class="lm-stat">
+                <div class="lm-stat__num">
+                    <span class="lm-counter" data-target="500" data-suffix="+">500+</span>
+                </div>
+                <div class="lm-stat__label">Students Trained</div>
+            </div>
+            <div class="lm-stat">
+                <div class="lm-stat__num">
+                    <span class="lm-counter" data-target="4.9" data-suffix="/5">4.9/5</span>
+                </div>
+                <div class="lm-stat__label">Google Rating</div>
+            </div>
+            <div class="lm-stat">
+                <div class="lm-stat__num">
+                    <span class="lm-counter" data-target="100" data-suffix="+">100+</span>
+                </div>
+                <div class="lm-stat__label">Projects Completed</div>
+            </div>
+        </div>
+    </div>
+    <div class="lm-compliances">
+        <div class="lm-container">
+            <div class="lm-text-center lm-reveal">
+                <div class="lm-section-label" style="justify-content:center;color:rgba(255,255,255,.4);font-size:2rem;font-weight:700;letter-spacing:.08em;">
+                    Certified &amp; Compliant
+                </div>
+            </div>
+            <div class="lm-compliances__certs lm-reveal lm-reveal--delay-1">
+                <img src="{% static 'assets/1.png' %}" alt="CMMI Level 3 Compliance">
+                <img src="{% static 'assets/2.png' %}" alt="ISO/IEC 20000 Compliance">
+                <img src="{% static 'assets/3.png' %}" alt="ISO/IEC 27001 Compliance">
+                <img src="{% static 'assets/4.png' %}" alt="ISO 9001 Compliance">
+            </div>
+        </div>
+</section>
+
+<section class="lm-section lm-section--cream lm-text-center" aria-labelledby="final-cta-heading">
+    <div class="lm-container lm-reveal">
+        <div class="lm-section-label" style="justify-content:center;">Start Your Journey Today</div>
+        <h2 class="lm-section-h2" id="final-cta-heading">Be future ready, start learning</h2>
+        <p class="lm-section-sub" style="margin-inline:auto;margin-bottom:2rem;">
+            Join 500+ students who transformed their careers with Li-Mat Soft Solutions.
+        </p>
+        <a href="#courses" class="lm-btn lm-btn--primary lm-btn--lg lm-btn--pill">
+            Explore Courses <span class="lm-btn__arrow"><i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+    </div>
+</section>
+
+</main>
+{% endblock %}

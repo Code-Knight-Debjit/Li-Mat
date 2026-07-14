@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d1e">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Open+Sans:wght@300;400;500;600;700;800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'build/assets/app-j-WDlXNp.css' %}">
+    <link rel="stylesheet" href="{% static 'css/tailwind.css' %}">
+    {% block django_course_css %}
+    <link rel="stylesheet" href="{% static 'css/django-course.css' %}">
+    {% endblock %}
+    {% block extra_css %}{% endblock %}
+    <title>{% block title %}Li-Mat Soft Solutions | Future-Ready Courses{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Future-ready IT training and internship institute based in Bengaluru.{% endblock %}">
+</head>
+<body>
+    <div id="lm-progress"></div>
+    {% include 'partials/topbar.html' %}
+    {% include 'partials/navbar.html' %}
+    {% include 'partials/mobile-nav.html' %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <aside class="lm-side-actions" aria-label="Quick contact and social links">
+        <a href="#" class="lm-side-action lm-side-action--facebook" aria-label="Facebook" title="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a href="https://wa.me/918799488096" class="lm-side-action lm-side-action--whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp chat" title="WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+        <a href="#" class="lm-side-action lm-side-action--linkedin" aria-label="LinkedIn" title="LinkedIn">
+            <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+        <a href="#" class="lm-side-action lm-side-action--instagram" aria-label="Instagram" title="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="tel:+918799488096" class="lm-side-action lm-side-action--call" aria-label="Call +91 8799488096" title="Call Us">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+    </aside>
+
+    {% include 'partials/chatbot.html' %}
+    {% include 'partials/footer.html' %}
+
+    <script src="{% static 'build/assets/app-CFBxUfyk.js' %}" defer></script>
+    <script src="{% static 'js/django-course.js' %}" defer></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

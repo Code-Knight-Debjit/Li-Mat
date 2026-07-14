@@ -1,0 +1,137 @@
+{% load static %}
+<nav class="lm-nav" role="navigation" aria-label="Main navigation">
+    <div class="lm-container">
+        <div class="lm-nav__inner">
+            <a href="/" class="lm-nav__logo" aria-label="Li-Mat Soft Solutions Home">
+                <img src="{% static 'assets/company-logo.png' %}" alt="Li-Mat Soft Solutions">
+            </a>
+
+            <div class="lm-nav__desktop-actions">
+                <ul class="lm-nav__links lm-nav__links--desktop" role="list">
+                    <li class="lm-nav__item"><a href="/" class="lm-nav__link">Home</a></li>
+                    {% comment %} <li class="lm-nav__item">
+                        <a href="#" class="lm-nav__link" aria-haspopup="true">Internships <i class="fa-solid fa-chevron-down"></i></a>
+                        <div class="lm-drop" role="menu">
+                            <a href="/summer-training-in-hyderabad/" role="menuitem">Training Internship Hyderabad</a>
+                            <a href="/summer-training-in-bangalore/" role="menuitem">Training Internship Bangalore</a>
+                            <a href="/winter-summer-training-kolkata/" role="menuitem">Training Internship Kolkata</a>
+                            <a href="#" role="menuitem">Internship For CSE Students</a>
+                            <a href="#" role="menuitem">Internship For ECE Students</a>
+                        </div>
+                    </li> {% endcomment %}
+                    <li class="lm-nav__item">
+                        <a href="#" class="lm-nav__link lm-nav__courses-link" aria-haspopup="true">
+                            <span class="lm-nav__courses-pill">All Courses</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </a>
+                        <div class="lm-mega" role="menu">
+                            <aside class="lm-mega__sidebar" aria-label="Course categories">
+                                <div class="lm-mega__sidebar-title">Categories</div>
+                                <a href="/agentic-ai/" class="lm-mega__category is-active">Generative AI</a>
+                                <a href="/cyber-security/" class="lm-mega__category">Cyber Security</a>
+                                <a href="/data-science/" class="lm-mega__category">Data Science &amp; Analytics</a>
+                                <a href="/fullstack-java/" class="lm-mega__category">Software Development</a>
+                                <a href="/aws-training/" class="lm-mega__category">Cloud Computing &amp; DevOps</a>
+                                <a href="/product-based-companies/" class="lm-mega__category">Placement &amp; Interview Prep</a>
+                                <a href="/digital-marketing/" class="lm-mega__category">Digital Marketing</a>
+                                <a href="/core-java/" class="lm-mega__category">Core Java</a>
+                            </aside>
+
+                            <section class="lm-mega__content" aria-label="Featured courses">
+                                <div class="lm-mega__section-head">
+                                    <div>
+                                        <h4>Certifications</h4>
+                                        <p>Get in-demand, industry-recognized courses from the website.</p>
+                                    </div>
+                                    <a href="/search/?q=training" class="lm-mega__explore">Explore all programs</a>
+                                </div>
+
+                                <div class="lm-mega__cards">
+                                    <a href="/cyber-security/" class="lm-mega__card">
+                                        <div class="lm-mega__card-brand">Security</div>
+                                        <strong>Cyber Security Course</strong>
+                                        <span>Ethical hacking, network security, and placement support.</span>
+                                        <small>3 Months</small>
+                                    </a>
+                                    <a href="/ceh-cyber-security/" class="lm-mega__card">
+                                        <div class="lm-mega__card-brand">Certification</div>
+                                        <strong>CEH Training</strong>
+                                        <span>Practical labs, reconnaissance, exploitation, and reporting.</span>
+                                        <small>CEH Track</small>
+                                    </a>
+                                    <a href="/cissp-cyber-security/" class="lm-mega__card">
+                                        <div class="lm-mega__card-brand">Leadership</div>
+                                        <strong>CISSP Training</strong>
+                                        <span>Security architecture, governance, and exam readiness.</span>
+                                        <small>Advanced Track</small>
+                                    </a>
+                                    <a href="/python-fullstack/" class="lm-mega__card">
+                                        <div class="lm-mega__card-brand">Full Stack</div>
+                                        <strong>Python Full Stack</strong>
+                                        <span>Frontend, backend, databases, and deployment workflows.</span>
+                                        <small>4 Months</small>
+                                    </a>
+                                    <a href="/aws-training/" class="lm-mega__card">
+                                        <div class="lm-mega__card-brand">Cloud</div>
+                                        <strong>AWS Training</strong>
+                                        <span>Cloud architecture, core services, and deployment patterns.</span>
+                                        <small>Certification</small>
+                                    </a>
+                                    <a href="/data-science/" class="lm-mega__card">
+                                        <div class="lm-mega__card-brand">Analytics</div>
+                                        <strong>Data Science with Python</strong>
+                                        <span>Statistics, machine learning, and production deployment.</span>
+                                        <small>6 Months</small>
+                                    </a>
+                                </div>
+                            </section>
+
+                            <aside class="lm-mega__promo" aria-label="Career aligned learning paths">
+                                <div class="lm-mega__promo-head">
+                                    <h4>Career Aligned Learning Paths</h4>
+                                    <p>Master essential skills for your next role.</p>
+                                </div>
+
+                                <div class="lm-mega__promo-list">
+                                    <a href="/product-based-companies/" class="lm-mega__promo-card">
+                                        <strong>Product Based Companies</strong>
+                                        <span>Interview prep for product-company roles.</span>
+                                    </a>
+                                    <a href="/service-based-companies/" class="lm-mega__promo-card">
+                                        <strong>Service Based Companies</strong>
+                                        <span>Build confidence for service-company hiring.</span>
+                                    </a>
+                                    <a href="/agentic-ai/" class="lm-mega__promo-card">
+                                        <strong>Agentic AI</strong>
+                                        <span>Prompt engineering, retrieval, and automation.</span>
+                                    </a>
+                                </div>
+
+                                <a href="/search/?q=training" class="lm-mega__promo-action">Explore All Programs</a>
+                            </aside>
+                        </div>
+                    </li>
+                    <form class="lm-nav__search" action="{% url 'search' %}" method="get" role="search">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <input type="search" name="q" placeholder="What do you want to learn?" aria-label="Search courses">
+                    </form>
+                    <li class="lm-nav__item"><a href="/about/" class="lm-nav__link">About</a></li>
+                    {% comment %} <li class="lm-nav__item"><a href="/blog/" class="lm-nav__link">Blog</a></li> {% endcomment %}
+                    <li class="lm-nav__item"><a href="/contact/" class="lm-nav__link">Contact</a></li>
+                </ul>
+
+
+                <div class="lm-nav__cta">
+                    <a href="/enroll/all-courses/" class="lm-btn lm-btn--outline lm-btn--sm lm-nav__register-btn">Register</a>
+                    <a href="#" class="lm-btn lm-btn--outline lm-btn--sm">Login</a>
+                </div>
+            </div>
+
+            <a href="/enroll/all-courses/" class="lm-btn lm-btn--primary lm-btn--sm lm-nav__mobile-register">Register</a>
+
+            <button class="lm-nav__mobile-toggle" id="lm-mobile-toggle" aria-label="Open menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </div>
+</nav>

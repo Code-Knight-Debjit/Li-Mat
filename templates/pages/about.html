@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us | Li-Mat Soft Solutions{% endblock %}
+{% block meta_description %}Learn about Li-Mat Soft Solutions — India's leading IT training institute with 15+ years of experience, 3500+ trainings delivered, and a passion for building future-ready professionals.{% endblock %}
+
+{% block content %}
+<main>
+
+<!-- Page Header -->
+<div class="lm-page-header">
+    <div class="lm-container lm-page-header__inner lm-reveal">
+        <h1>About Us</h1>
+        <nav class="lm-breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <i class="fa-solid fa-chevron-right"></i>
+            <span>About Us</span>
+        </nav>
+    </div>
+</div>
+
+
+<!-- About intro -->
+<section class="lm-section lm-section--cream" aria-labelledby="about-intro-heading">
+    <div class="lm-container">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;">
+
+            <div class="lm-reveal">
+                <img
+                    src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=900&auto=format&fit=crop"
+                    alt="Li-Mat team collaborating on technology solutions"
+                    style="width:100%;border-radius:var(--radius-xl);box-shadow:var(--shadow-xl);"
+                    loading="lazy"
+                >
+            </div>
+
+            <div class="lm-reveal lm-reveal--delay-1">
+                <div class="lm-section-label">15 Years of Experience</div>
+                <h2 class="lm-section-h2" id="about-intro-heading">Gateway to IT and Software Solutions</h2>
+                <p style="color:var(--slate);line-height:1.75;margin-bottom:1.25rem;">
+                    Our expert team is eager to serve you with the forte of multiple technologies. We boast
+                    world-class achievements in IT Software solutions and the corporate training industry.
+                </p>
+                <p style="color:var(--slate);line-height:1.75;margin-bottom:2rem;">
+                    The pillars behind our vision — quality-first curriculum, industry-connected mentors,
+                    and an unwavering commitment to your career outcomes.
+                </p>
+                <ul style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;list-style:none;">
+                    {% for feat in about_features %}
+                    <li style="display:flex;align-items:center;gap:.5rem;font-size:.88rem;font-weight:600;color:var(--navy);">
+                        <i class="fa-solid fa-circle-check" style="color:var(--coral);flex-shrink:0;"></i>
+                        {{ feat }}
+                    </li>
+                    {% endfor %}
+                </ul>
+                <div style="margin-top:2rem;">
+                    <a href="/enroll/all-courses/" class="lm-btn lm-btn--primary lm-btn--lg">
+                        Start Learning <span class="lm-btn__arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Vision -->
+<section class="lm-section lm-section--white" aria-labelledby="vision-heading">
+    <div class="lm-container">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;">
+
+            <div class="lm-reveal">
+                <div class="lm-section-label">Our Vision</div>
+                <h2 class="lm-section-h2" id="vision-heading">
+                    Achieve a Creative and Innovative Mindset
+                </h2>
+                <p style="color:var(--slate);line-height:1.75;margin-bottom:1.25rem;">
+                    Established in 2017, Li-Mat Soft Solutions is one of India's leading software development
+                    companies. Serving clients across the globe and building a reputation in the competitive
+                    market, Li-Mat specializes in Artificial Intelligence, IoT, Machine Learning, Data Science,
+                    Mobile &amp; Web App Development, Full Stack Development, Cloud Computing, and Big Data.
+                </p>
+                <p style="color:var(--slate);line-height:1.75;">
+                    We introduce you to our diversity of programs that involve critical thinking and
+                    problem-solving. Our environment gives you a wide selection of real-world problem
+                    statements and trains your approach to solving them at scale.
+                </p>
+            </div>
+
+            <div class="lm-reveal lm-reveal--delay-1">
+                <img
+                    src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=900&auto=format&fit=crop"
+                    alt="Students working on technology projects"
+                    style="width:100%;border-radius:var(--radius-xl);box-shadow:var(--shadow-xl);"
+                    loading="lazy"
+                >
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Stats -->
+<section class="lm-section lm-section--dark" aria-labelledby="stats-heading">
+    <div class="lm-container">
+        <div class="lm-text-center lm-reveal" style="margin-bottom:1rem;">
+            <div class="lm-section-label" style="color:rgba(255,255,255,.35);justify-content:center;">Our Growth</div>
+            <h2 class="lm-section-h2" id="stats-heading" style="color:#fff;">
+                Numbers Are Talking —<br>Our Business Growth Story
+            </h2>
+        </div>
+
+        <div class="lm-stats__grid lm-reveal lm-reveal--delay-1">
+            <div class="lm-stat">
+                <div class="lm-stat__num">
+                    <span class="lm-counter" data-target="42" data-suffix="+">42+</span>
+                </div>
+                <div class="lm-stat__label">Projects Delivered</div>
+            </div>
+            <div class="lm-stat">
+                <div class="lm-stat__num">
+                    <span class="lm-counter" data-target="25" data-suffix="+">25+</span>
+                </div>
+                <div class="lm-stat__label">IT Consulting Clients</div>
+            </div>
+            <div class="lm-stat">
+                <div class="lm-stat__num">
+                    <span class="lm-counter" data-target="3500" data-suffix="+">3500+</span>
+                </div>
+                <div class="lm-stat__label">Trainings Delivered</div>
+            </div>
+            <div class="lm-stat">
+                <div class="lm-stat__num">
+                    <span class="lm-counter" data-target="65" data-suffix="+">65+</span>
+                </div>
+                <div class="lm-stat__label">Internships Completed</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="lm-cta-strip">
+    <div class="lm-container">
+        <div class="lm-cta-strip__inner">
+            <div class="lm-reveal">
+                <div class="lm-cta-strip__eyebrow">Join Us</div>
+                <h2 class="lm-cta-strip__h2">Ready to take the next step in your career?</h2>
+            </div>
+            <div class="lm-reveal lm-reveal--delay-1">
+                <a href="/contact/" class="lm-btn lm-btn--gold lm-btn--lg lm-btn--pill">
+                    Get In Touch <span class="lm-btn__arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+{% endblock %}
